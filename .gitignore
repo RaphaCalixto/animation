@@ -1,0 +1,24 @@
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment & secrets
+.env
+.env*.local
+.env.production
+*.pem
+*.key
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Internal planning scratch logs
+task_plan.md
+findings.md
+progress.md

@@ -1,0 +1,202 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+html.has-ruler {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.has-ruler::-webkit-scrollbar {
+  display: none;
+}
+
+html.lenis-stopped,
+html.lenis-stopped body {
+  overflow: hidden;
+}
+
+body {
+  background-color: transparent;
+  color: var(--fg);
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+main {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Typography helpers */
+.t-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.t-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.t-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.t-paragraph {
+  font-size: var(--text-paragraph);
+  line-height: var(--leading-paragraph);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.t-label {
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.t-meta {
+  font-size: var(--text-meta);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+/* Grid system */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
+  padding-inline: var(--layout-margin);
+  width: 100%;
+}
+
+/* WebGL Fullscreen Fixed Stage */
+.story-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Story Scroll Room & Sticky Stage */
+.story {
+  position: relative;
+  width: 100%;
+}
+
+.story__room {
+  position: relative;
+  width: 100%;
+  height: calc(51.226 * 100svh);
+  overflow-x: clip;
+}
+
+.story__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.story__section {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  height: 100svh;
+  position: relative;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease-out-expo), visibility 0.24s step-end;
+}
+
+.story__section.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.28s var(--ease-out-expo), visibility 0s step-start;
+}
+
+/* Marquee keyframes */
+@keyframes premotio-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes agents-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -0.65rem, 0) rotate(calc(var(--tilt, 0deg) + 1.2deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__marquee-track,
+  .start__marquee-track,
+  .agents__float-pill {
+    animation: none !important;
+  }
+}

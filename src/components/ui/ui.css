@@ -1,0 +1,305 @@
+/* Brand lockup */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--brand-ink, var(--fg));
+}
+
+.brand-lockup__mark {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.brand-lockup__wordmark {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .brand-lockup--mobile-mark .brand-lockup__wordmark {
+    display: none;
+  }
+}
+
+/* Magnetic Elastic Button */
+.app-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  user-select: none;
+  transform: translate3d(var(--pull-x, 0px), var(--pull-y, 0px), 0);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.app-button__skin {
+  position: absolute;
+  inset: 0;
+  left: calc(var(--pull-start, 0px) * -0.5);
+  right: calc(var(--pull-end, 0px) * -0.5);
+  border-radius: var(--radius-pill);
+  transition:
+    left 0.35s var(--ease-out-expo),
+    right 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo),
+    background-color 0.25s ease;
+  z-index: 0;
+}
+
+.app-button:hover .app-button__skin {
+  transform: scaleY(0.95);
+}
+
+.app-button:active .app-button__skin {
+  transform: scale(0.97, 0.93);
+}
+
+.app-button--primary {
+  color: var(--on-fg);
+}
+
+.app-button--primary .app-button__skin {
+  background: var(--fg);
+}
+
+.app-button--primary:hover .app-button__skin {
+  background: #2f2f33;
+}
+
+.app-button--glass {
+  color: var(--fg);
+}
+
+.app-button--glass .app-button__skin {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(var(--blur-backdrop));
+}
+
+.app-button--glass:hover .app-button__skin {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.app-button--ghost {
+  color: var(--fg);
+  padding: 0 0.95rem;
+}
+
+.app-button--ghost .app-button__skin {
+  background: transparent;
+}
+
+.app-button--ghost:hover .app-button__skin {
+  background: rgba(29, 29, 31, 0.06);
+}
+
+.app-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.app-button__arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.app-button:hover .app-button__arrow {
+  transform: translate3d(0.22rem, 0, 0);
+}
+
+/* Roll Link */
+.app-link--roll {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 0.25rem 0.4rem;
+}
+
+.app-link__track {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.25em;
+}
+
+.app-link__line {
+  display: block;
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+.app-link__line--clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.app-link--roll:hover .app-link__line {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Dual-Layer Sliding Pill Switch */
+.app-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--on-fg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem;
+  user-select: none;
+  box-shadow: var(--shadow-s);
+}
+
+.app-switch__pill {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  background: var(--fg);
+  border-radius: var(--radius-pill);
+  transition:
+    transform 0.42s var(--ease-out-expo),
+    width 0.42s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.app-switch__layer {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.app-switch__dark {
+  color: var(--fg);
+}
+
+.app-switch__light {
+  position: absolute;
+  inset: 0.25rem;
+  color: var(--on-fg);
+  pointer-events: none;
+  transition: clip-path 0.42s var(--ease-out-expo);
+}
+
+.app-switch__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.app-switch--s .app-switch__item {
+  padding: 0.45rem 0.78rem;
+  font-size: 0.875rem;
+}
+
+.app-switch--l .app-switch__item {
+  padding: 0.72rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+.app-switch__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+/* Fixed Right Scroll Ruler */
+.scroll-ruler {
+  position: fixed;
+  top: 0;
+  right: 0.375rem;
+  bottom: 0;
+  width: var(--ruler-width);
+  z-index: 60;
+  cursor: ns-resize;
+  display: none;
+}
+
+@media (pointer: fine) and (min-width: 1025px) {
+  .scroll-ruler {
+    display: block;
+  }
+}
+
+.scroll-ruler__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Vertical Mini Ruler */
+.app-ruler {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 0.875rem;
+  height: 100%;
+  padding-block: 0.35rem;
+  flex-shrink: 0;
+}
+
+.app-ruler__tick {
+  display: block;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--tick);
+  transition:
+    width 0.25s var(--ease-out-expo),
+    background-color 0.25s ease;
+}
+
+.app-ruler__tick.is-major {
+  width: 0.625rem;
+  background: rgba(29, 29, 31, 0.35);
+}
+
+.app-ruler__tick.is-active {
+  width: 0.875rem;
+  height: 1.5px;
+  background: var(--fg);
+}
+
+/* Rolling Price Digit Mask */
+.price-roll {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-roll__mask {
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.price-roll__stack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.price-roll__stack.is-yearly {
+  transform: translate3d(0, -50%, 0);
+}
